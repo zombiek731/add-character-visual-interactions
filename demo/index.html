@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A dependency-free layered 2D character interaction demo." />
+    <title>Mochi Scout — Layered Character Demo</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Mochi Scout demo home">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span>Mochi Scout</span>
+      </a>
+      <a class="header-link" href="#principles">How it works <span aria-hidden="true">↘</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <p class="eyebrow"><span></span> Layered 2D character demo</p>
+          <h1 id="hero-title">A little motion.<br /><em>Zero business drift.</em></h1>
+          <p class="hero__lede">
+            Mochi follows your pointer, blinks, and flutters—while the sign-in flow stays completely independent.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#live-demo">Try the interaction</a>
+            <button class="button button--quiet" type="button" data-motion-toggle>Pause character</button>
+          </div>
+          <div class="motion-status" aria-live="polite">
+            <span class="motion-status__dot" aria-hidden="true"></span>
+            <span data-motion-label>Following your pointer</span>
+          </div>
+        </div>
+
+        <div class="demo-shell" id="live-demo">
+          <div class="demo-shell__grid" aria-hidden="true"></div>
+          <div class="character-stage">
+            <div class="orbit orbit--one" aria-hidden="true"></div>
+            <div class="orbit orbit--two" aria-hidden="true"></div>
+            <div class="character" data-character data-motion-state="active" aria-hidden="true">
+              <svg viewBox="0 0 360 360" role="presentation">
+                <defs>
+                  <linearGradient id="bodyGradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#7664ff" />
+                    <stop offset="1" stop-color="#4a3fbd" />
+                  </linearGradient>
+                  <linearGradient id="wingGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ff8a70" />
+                    <stop offset="1" stop-color="#e9576f" />
+                  </linearGradient>
+                  <clipPath id="leftEyeClip"><circle cx="142" cy="145" r="32" /></clipPath>
+                  <clipPath id="rightEyeClip"><circle cx="218" cy="145" r="32" /></clipPath>
+                </defs>
+
+                <ellipse class="character__shadow" cx="180" cy="315" rx="92" ry="16" />
+
+                <g class="character__wing character__wing--left">
+                  <path d="M102 205C48 198 29 234 46 271c18 38 70 27 89-15z" fill="url(#wingGradient)" />
+                  <path d="M90 225c-21 5-31 21-28 40" fill="none" stroke="#ffb094" stroke-linecap="round" stroke-width="8" />
+                </g>
+                <g class="character__wing character__wing--right">
+                  <path d="M258 205c54-7 73 29 56 66-18 38-70 27-89-15z" fill="url(#wingGradient)" />
+                  <path d="M270 225c21 5 31 21 28 40" fill="none" stroke="#ffb094" stroke-linecap="round" stroke-width="8" />
+                </g>
+
+                <g class="character__body">
+                  <path d="M104 228c0-57 34-88 76-88s76 31 76 88v53c0 27-22 49-49 49h-54c-27 0-49-22-49-49z" fill="url(#bodyGradient)" />
+                  <path d="M135 251c15 17 75 17 90 0v44c-12 18-78 18-90 0z" fill="#9184ff" opacity=".7" />
+                  <path d="M146 323v17M214 323v17" stroke="#342b7d" stroke-linecap="round" stroke-width="13" />
+                  <path d="M132 342h28M200 342h28" stroke="#ffb35c" stroke-linecap="round" stroke-width="10" />
+                  <circle cx="180" cy="274" r="22" fill="#fff4d8" />
+                  <path d="m169 275 8 8 16-20" fill="none" stroke="#e9576f" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" />
+                </g>
+
+                <g class="character__head">
+                  <path d="m111 102-3-58 46 39M249 102l3-58-46 39" fill="#5a4bd4" stroke="#342b7d" stroke-linejoin="round" stroke-width="8" />
+                  <path d="m120 78-2-19 16 14M240 78l2-19-16 14" fill="#ff8a70" />
+                  <rect x="83" y="70" width="194" height="158" rx="76" fill="url(#bodyGradient)" stroke="#342b7d" stroke-width="8" />
+                  <path d="M105 111c18-17 45-30 75-30s57 13 75 30" fill="none" stroke="#9184ff" stroke-linecap="round" stroke-width="12" />
+
+                  <circle cx="142" cy="145" r="36" fill="#342b7d" opacity=".2" />
+                  <circle cx="218" cy="145" r="36" fill="#342b7d" opacity=".2" />
+                  <circle cx="142" cy="145" r="32" fill="#fffaf0" />
+                  <circle cx="218" cy="145" r="32" fill="#fffaf0" />
+
+                  <g clip-path="url(#leftEyeClip)">
+                    <g class="character__pupil">
+                      <circle cx="142" cy="145" r="13" fill="#24203e" />
+                      <circle cx="137" cy="139" r="4" fill="#fff" />
+                    </g>
+                    <circle class="character__eyelid character__eyelid--left" cx="142" cy="145" r="34" fill="#6657e5" />
+                  </g>
+                  <g clip-path="url(#rightEyeClip)">
+                    <g class="character__pupil">
+                      <circle cx="218" cy="145" r="13" fill="#24203e" />
+                      <circle cx="213" cy="139" r="4" fill="#fff" />
+                    </g>
+                    <circle class="character__eyelid character__eyelid--right" cx="218" cy="145" r="34" fill="#6657e5" />
+                  </g>
+
+                  <path d="m180 163-17 14 17 14 17-14z" fill="#ffb35c" stroke="#342b7d" stroke-linejoin="round" stroke-width="5" />
+                  <path d="M161 202c10 8 28 8 38 0" fill="none" stroke="#342b7d" stroke-linecap="round" stroke-width="6" />
+                  <circle cx="117" cy="187" r="10" fill="#ff8a70" opacity=".7" />
+                  <circle cx="243" cy="187" r="10" fill="#ff8a70" opacity=".7" />
+                </g>
+              </svg>
+            </div>
+            <p class="layer-label layer-label--eyes">pupil layers <span></span></p>
+            <p class="layer-label layer-label--wings"><span></span> wing layers</p>
+          </div>
+
+          <div class="login-card">
+            <div class="login-card__topline">
+              <span>Studio access</span>
+              <span class="secure-pill"><span aria-hidden="true">●</span> Local demo</span>
+            </div>
+            <h2>Welcome back</h2>
+            <p>Sign in to continue your imaginary creative session.</p>
+            <form data-demo-form>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" value="hello@example.com" autocomplete="email" required />
+              <div class="password-row">
+                <label for="password">Password</label>
+                <a href="#demo-note">Forgot?</a>
+              </div>
+              <input id="password" name="password" type="password" value="mochi-demo" autocomplete="current-password" minlength="6" required />
+              <button class="submit-button" type="submit">Enter the studio</button>
+              <p class="form-status" data-form-status tabindex="-1" aria-live="polite"></p>
+            </form>
+            <p class="demo-note" id="demo-note">No credentials leave this page.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="principles" id="principles" aria-labelledby="principles-title">
+        <div>
+          <p class="eyebrow"><span></span> What this proves</p>
+          <h2 id="principles-title">Motion with boundaries.</h2>
+        </div>
+        <div class="principle-grid">
+          <article>
+            <span class="principle-number">01</span>
+            <h3>Local anatomy</h3>
+            <p>Eyes, eyelids, head, and wings move as separate SVG layers—never as a fake whole-character shake.</p>
+          </article>
+          <article>
+            <span class="principle-number">02</span>
+            <h3>Pure motion math</h3>
+            <p>Pointer normalization, clamping, and damping live outside the page component and have focused tests.</p>
+          </article>
+          <article>
+            <span class="principle-number">03</span>
+            <h3>Behavior isolation</h3>
+            <p>The decorative character cannot intercept input. Form controls retain their own events and focus order.</p>
+          </article>
+          <article>
+            <span class="principle-number">04</span>
+            <h3>Respectful fallback</h3>
+            <p>Reduced-motion preferences stop tracking, blinking, and wing animation while keeping the page complete.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Original demo artwork · Apache-2.0</p>
+      <p>Character Visual Interactions Skill</p>
+    </footer>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

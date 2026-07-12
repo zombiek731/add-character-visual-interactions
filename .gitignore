@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+coverage/
+demo-screenshot.png
+docs/demo-preview.png
+*.log

@@ -1,0 +1,17 @@
+{
+  "name": "add-character-visual-interactions",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A portable Agent Skill and layered 2D demo for safe character interactions on existing web pages.",
+  "scripts": {
+    "dev": "node scripts/serve-demo.mjs",
+    "test": "node --test demo/test/motion.test.js",
+    "validate:skill": "node scripts/validate-skill.mjs",
+    "check": "node --check scripts/serve-demo.mjs && node --check scripts/validate-skill.mjs && node --check demo/src/motion.js && node --check demo/src/character.js && node --check demo/src/app.js && npm run validate:skill && npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "Apache-2.0"
+}
