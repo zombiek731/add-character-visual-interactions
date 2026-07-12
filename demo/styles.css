@@ -249,6 +249,8 @@ a:focus-visible {
   --head-rotate: 0deg;
   --pupil-x: 0px;
   --pupil-y: 0px;
+  --left-wing-rotate: 2deg;
+  --right-wing-rotate: -2deg;
   position: relative;
   z-index: 2;
   width: min(330px, 125%);
@@ -309,6 +311,88 @@ a:focus-visible {
 
 .character__wing--right {
   transform-origin: 15% 35%;
+}
+
+.is-capture,
+.is-capture body {
+  width: 960px;
+  height: 640px;
+  overflow: hidden;
+  background: #39317f;
+}
+
+.is-capture .site-header,
+.is-capture .hero__copy,
+.is-capture .principles,
+.is-capture footer {
+  display: none;
+}
+
+.is-capture .hero {
+  display: block;
+  width: 960px;
+  height: 640px;
+  margin: 0;
+}
+
+.is-capture .demo-shell {
+  width: 960px;
+  height: 640px;
+  min-height: 640px;
+  padding: 44px;
+  grid-template-columns: minmax(300px, 0.95fr) minmax(360px, 1.05fr);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.is-capture .character {
+  width: 390px;
+  margin-left: -8%;
+}
+
+.is-capture .login-card {
+  max-width: 390px;
+  justify-self: end;
+}
+
+.is-capture .character__wing--left {
+  animation: none;
+  transform: rotate(var(--left-wing-rotate));
+}
+
+.is-capture .character__wing--right {
+  animation: none;
+  transform: rotate(var(--right-wing-rotate));
+}
+
+.capture-pointer {
+  position: fixed;
+  z-index: 9999;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 0 5px rgba(243, 111, 106, 0.28);
+  pointer-events: none;
+}
+
+.capture-badge {
+  position: fixed;
+  z-index: 9998;
+  top: 18px;
+  left: 20px;
+  padding: 8px 12px;
+  color: var(--ink);
+  border-radius: 999px;
+  background: var(--lime);
+  box-shadow: 0 5px 16px rgba(20, 15, 60, 0.2);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 @keyframes flutter-left {

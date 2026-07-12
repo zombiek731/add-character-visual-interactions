@@ -9,7 +9,7 @@ The repository contains two deliberately separate products:
 - `skill/add-character-visual-interactions/` — the portable Skill package.
 - `demo/` — a dependency-free layered 2D character example that demonstrates the Skill's main safety and motion principles.
 
-![Mochi Scout layered 2D character demo](docs/demo-preview.jpg)
+![Mochi Scout layered 2D character demo](docs/demo-preview.gif)
 
 ## Live demo capabilities
 
@@ -49,6 +49,14 @@ npm run check
 ```
 
 The project includes a dependency-free Skill validator, so repository checks do not require installing a YAML package.
+
+On macOS, the animated preview can be rebuilt without third-party tools while the demo server is running:
+
+```bash
+frames=$(mktemp -d /tmp/character-demo-gif.XXXXXX)
+sh scripts/capture-gif-frames.sh "$frames" 8
+sh scripts/build-gif.sh "$frames" docs/demo-preview.gif 0.16
+```
 
 ## Install the Skill
 

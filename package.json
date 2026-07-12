@@ -8,7 +8,7 @@
     "dev": "node scripts/serve-demo.mjs",
     "test": "node --test demo/test/motion.test.js",
     "validate:skill": "node scripts/validate-skill.mjs",
-    "check": "node --check scripts/serve-demo.mjs && node --check scripts/validate-skill.mjs && node --check demo/src/motion.js && node --check demo/src/character.js && node --check demo/src/app.js && npm run validate:skill && npm test"
+    "check": "node --check scripts/serve-demo.mjs && node --check scripts/validate-skill.mjs && node --check demo/src/motion.js && node --check demo/src/character.js && node --check demo/src/app.js && sh -n scripts/build-gif.sh && sh -n scripts/capture-gif-frames.sh && npm run validate:skill && npm test"
   },
   "engines": {
     "node": ">=18"

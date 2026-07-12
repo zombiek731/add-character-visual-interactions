@@ -9,7 +9,7 @@
 - `skill/add-character-visual-interactions/` —— 可移植、可直接分发的 Skill 包。
 - `demo/` —— 零依赖的 2D 分层角色示例，用于展示 Skill 的核心动效和安全原则。
 
-![Mochi Scout 2D 分层角色 Demo](docs/demo-preview.jpg)
+![Mochi Scout 2D 分层角色 Demo](docs/demo-preview.gif)
 
 ## Demo 能力
 
@@ -49,6 +49,14 @@ npm run check
 ```
 
 项目包含一个零依赖的 Skill 校验器，因此执行仓库检查时不需要额外安装 YAML 软件包。
+
+在 macOS 上，可以在 Demo 服务器运行时直接重新生成动画预览，无需第三方工具：
+
+```bash
+frames=$(mktemp -d /tmp/character-demo-gif.XXXXXX)
+sh scripts/capture-gif-frames.sh "$frames" 8
+sh scripts/build-gif.sh "$frames" docs/demo-preview.gif 0.16
+```
 
 ## 安装 Skill
 
